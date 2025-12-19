@@ -1,0 +1,28 @@
+syntax="proto3";
+
+option go_package="BookStore/pb";
+
+import "google/api/annotations.proto";
+import "google/protobuf/timestamp.proto";
+
+service Bookstore{
+
+  //获取执行书架
+  rpc GetShelf(GetShelfRequest) returns(Shelf){
+    option (google.api.http)={
+      get:"/v1/shelves/{id}";
+    };
+  }
+}
+
+
+message GetShelfRequest{
+  int64 id=1;
+  google.protobuf.Timestamp date = 2;  // 注意包名前缀
+}
+
+message Shelf{
+  int64 id=1;
+  string theme=2;
+  int64 size=3;//书架大小
+}

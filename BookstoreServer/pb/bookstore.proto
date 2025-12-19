@@ -1,0 +1,82 @@
+syntax="proto3";
+
+option go_package="BookStore/pb";
+
+import "google/api/annotations.proto";
+
+service Bookstore{
+
+  //增加书架
+  rpc AddShelf(Shelf)returns(IsSuccessResponse){
+    option (google.api.http)={
+      post:"/v1/shelf"
+      body:"*"
+    };
+  }
+
+
+  //删除书架
+  rpc DeleteShelf(DeleteShelfRequest)returns(IsSuccessResponse){
+    option (google.api.http)={
+      delete:"/v1/shelf/{id}"
+    };
+  }
+
+
+  //修改书架
+  rpc UpdateShelf(Shelf)returns(IsSuccessResponse){
+    option (google.api.http)={
+      patch:"/v1/shelf"
+      body:"*"
+    };
+  }
+
+
+  //获取指定书架
+  rpc GetShelf(GetShelfRequest) returns(Shelf){
+    option (google.api.http)={
+      get:"/v1/shelves/{id}";
+    };
+  }
+
+
+  //获取所有书架
+  rpc ListShelves(ListShelfRequest) returns (ListShelvesResponse){
+    option (google.api.http)={
+      post:"/v1/shelves"
+      body:"*"
+    };
+  }
+}
+
+message ListShelfRequest{
+  string pageToken=1;
+}
+
+message ListShelvesResponse{
+  repeated Shelf shelf=1;
+  string pageToken=2;
+}
+
+
+message GetShelfRequest{
+  int64 id=1;//书架id
+}
+
+
+message Shelf{
+  int64 id=1;
+  string theme=2;
+  int64 size=3;//书架大小
+}
+
+
+
+
+message IsSuccessResponse{
+  bool isSuccess=1;
+}
+
+message DeleteShelfRequest{
+  int64 id=1;
+}
